@@ -1,0 +1,1763 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>新春大吉 · 新年快乐</title>
+<meta name="description" content="中国新年主题落地页：烟花、倒计时、红包雨、春联福字。">
+<!-- CDN 字体仅作增强，离线时自动落回本地字族，不影响布局 -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=ZCOOL+XiaoWei&family=Noto+Serif+SC:wght@600;900&display=swap" rel="stylesheet">
+<style>
+/* ============ 基础与变量 ============ */
+:root{
+  --red-deep:#8E1F14;
+  --red:#C0392B;
+  --red-bright:#E74C3C;
+  --gold:#F1C40F;
+  --gold-soft:#FFE082;
+  --gold-dim:#C9A227;
+  --ink:#2B1A12;
+  --paper:#FFF8E7;
+  --paper-dim:#F5ECD4;
+  --serif:"ZCOOL XiaoWei","Noto Serif SC","STKaiti","KaiTi","Songti SC",serif;
+  --sans:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,sans-serif;
+  --ease:cubic-bezier(.22,.61,.36,1);
+  --shadow-lift:0 14px 34px rgba(142,31,20,.22);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--sans);
+  color:var(--ink);
+  background:var(--paper);
+  overflow-x:hidden;
+  line-height:1.7;
+}
+img,svg{display:block}
+button{font-family:inherit;cursor:pointer}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:4px}
+
+/* ============ 顶部导航 ============ */
+.nav{
+  position:fixed;top:0;left:0;right:0;z-index:50;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:.6rem clamp(1rem,4vw,2.5rem);
+  background:linear-gradient(180deg,rgba(110,20,12,.92),rgba(110,20,12,.72) 70%,transparent);
+  backdrop-filter:blur(6px);
+}
+.brand{
+  font-family:var(--serif);
+  font-size:clamp(1.15rem,2.5vw,1.5rem);
+  color:var(--gold-soft);
+  letter-spacing:.35em;
+  text-shadow:0 2px 8px rgba(0,0,0,.35);
+  display:flex;align-items:center;gap:.5rem;
+}
+.brand .coin{width:1.2em;height:1.2em;flex:none}
+.nav-links{display:flex;gap:clamp(.6rem,2.5vw,1.6rem);align-items:center}
+.nav-links a{
+  color:var(--paper);font-size:.92rem;letter-spacing:.12em;
+  padding:.3rem .2rem;position:relative;transition:color .25s var(--ease);
+}
+.nav-links a::after{
+  content:"";position:absolute;left:0;right:100%;bottom:0;height:2px;
+  background:var(--gold);transition:right .3s var(--ease);
+}
+.nav-links a:hover{color:var(--gold-soft)}
+.nav-links a:hover::after{right:0}
+.music-btn{
+  display:inline-flex;align-items:center;gap:.4rem;
+  background:rgba(255,248,231,.12);border:1px solid rgba(255,224,130,.5);
+  color:var(--gold-soft);border-radius:999px;padding:.32rem .8rem;
+  font-size:.85rem;letter-spacing:.1em;transition:all .25s var(--ease);
+}
+.music-btn:hover{background:rgba(255,224,130,.2);transform:scale(1.05)}
+.music-btn svg{width:1em;height:1em}
+/* 曲目菜单 */
+.music-menu-wrap{position:relative}
+.menu-divider{height:1px;margin:.3rem .6rem;background:rgba(255,224,130,.3)}
+.music-menu{
+  position:absolute;top:calc(100% + 10px);right:0;min-width:220px;
+  background:rgba(60,12,8,.96);border:1px solid rgba(255,224,130,.45);
+  border-radius:10px;padding:.5rem;z-index:60;
+  box-shadow:0 12px 30px rgba(0,0,0,.45);
+  display:flex;flex-direction:column;gap:2px;
+}
+.music-menu[hidden]{display:none}
+.music-menu li{list-style:none}
+.music-menu button{
+  width:100%;text-align:left;background:transparent;border:none;
+  color:var(--paper);padding:.45em .8em;border-radius:6px;
+  font-size:.85rem;letter-spacing:.08em;transition:background .2s var(--ease);
+}
+.music-menu button:hover{background:rgba(241,196,15,.18)}
+.music-menu button.active{background:rgba(241,196,15,.28);color:var(--gold-soft)}
+.music-btn .icon-off{display:none}
+.music-btn.playing .icon-on{display:none}
+.music-btn.playing .icon-off{display:block}
+
+/* ============ Hero 首屏 ============ */
+.hero{
+  position:relative;min-height:100svh;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:6rem 1rem 4rem;
+  background:
+    radial-gradient(ellipse 90% 60% at 50% 110%,rgba(241,196,15,.18),transparent 60%),
+    radial-gradient(ellipse 70% 55% at 50% -10%,rgba(255,224,130,.16),transparent 65%),
+    linear-gradient(165deg,var(--red-deep) 0%,var(--red) 45%,var(--red-bright) 100%);
+  overflow:hidden;
+}
+/* 回纹底边 */
+.hero::after{
+  content:"";position:absolute;left:0;right:0;bottom:0;height:14px;
+  background:
+    repeating-linear-gradient(90deg,
+      var(--gold-dim) 0 14px, transparent 14px 20px,
+      var(--gold-dim) 20px 24px, transparent 24px 40px);
+  opacity:.55;
+}
+.hero-title{
+  font-family:var(--serif);
+  font-size:clamp(3.2rem,12vw,7.5rem);
+  font-weight:900;
+  color:var(--gold-soft);
+  letter-spacing:.18em;
+  text-shadow:0 4px 0 rgba(142,31,20,.55),0 10px 30px rgba(0,0,0,.35);
+  animation:heroIn 1s var(--ease) both;
+}
+.hero-sub{
+  margin-top:1.2rem;
+  font-family:var(--serif);
+  font-size:clamp(1rem,2.6vw,1.35rem);
+  color:var(--paper);
+  letter-spacing:.3em;
+  animation:heroIn 1s .25s var(--ease) both;
+}
+.hero-sub .year{color:var(--gold);font-size:1.15em}
+.hero-bless{
+  margin-top:.6rem;color:rgba(255,248,231,.85);
+  font-size:clamp(.85rem,2vw,1rem);letter-spacing:.2em;
+  animation:heroIn 1s .45s var(--ease) both;
+}
+@keyframes heroIn{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+.fire-btn{
+  margin-top:2.6rem;
+  font-family:var(--serif);
+  font-size:clamp(1.05rem,2.6vw,1.3rem);
+  letter-spacing:.3em;text-indent:.3em;
+  color:var(--red-deep);
+  background:linear-gradient(180deg,var(--gold-soft),var(--gold));
+  border:none;border-radius:999px;
+  padding:.85em 2.4em;
+  box-shadow:0 6px 18px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.6);
+  transition:transform .25s var(--ease),box-shadow .25s var(--ease);
+  animation:heroIn 1s .65s var(--ease) both;
+}
+.fire-btn:hover{
+  transform:scale(1.07);
+  box-shadow:0 8px 26px rgba(241,196,15,.55),0 0 40px rgba(255,224,130,.35);
+}
+.fire-btn:active{transform:scale(.97)}
+.scroll-hint{
+  position:absolute;bottom:2.2rem;left:50%;transform:translateX(-50%);
+  color:rgba(255,248,231,.7);font-size:.8rem;letter-spacing:.35em;
+  animation:bob 2.2s ease-in-out infinite;
+}
+@keyframes bob{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,8px)}}
+
+/* ---- 灯笼（纯 CSS） ---- */
+.lanterns{
+  position:absolute;top:0;left:0;right:0;pointer-events:none;
+  display:flex;justify-content:space-between;padding:0 clamp(.5rem,6vw,7rem);
+}
+.lantern{
+  position:relative;transform-origin:top center;
+  animation:sway 4.5s ease-in-out infinite alternate;
+  animation-delay:var(--d,0s);
+  width:calc(64px * var(--s,1));
+}
+.lantern .string{width:2px;height:calc(46px * var(--s,1));background:var(--gold-dim);margin:0 auto}
+.lantern .cap{
+  width:calc(30px * var(--s,1));height:calc(8px * var(--s,1));
+  background:linear-gradient(180deg,var(--gold),var(--gold-dim));
+  border-radius:3px;margin:0 auto;
+}
+.lantern .body{
+  width:calc(64px * var(--s,1));height:calc(52px * var(--s,1));
+  margin:0 auto;
+  background:radial-gradient(ellipse at 38% 32%,#F0674F,var(--red) 55%,var(--red-deep));
+  border-radius:50%/46%;
+  border-top:2px solid rgba(255,224,130,.5);
+  border-bottom:2px solid rgba(255,224,130,.5);
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--serif);color:var(--gold-soft);
+  font-size:calc(1.3rem * var(--s,1));
+  box-shadow:inset 0 -8px 14px rgba(0,0,0,.28),0 0 26px rgba(231,76,60,.5);
+  position:relative;
+}
+.lantern .body::before,.lantern .body::after{
+  content:"";position:absolute;top:6%;bottom:6%;width:36%;
+  border-left:1px solid rgba(255,224,130,.35);border-right:1px solid rgba(255,224,130,.35);
+  border-radius:50%;
+}
+.lantern .body::before{left:14%}
+.lantern .body::after{right:14%}
+.lantern .body span{position:relative;z-index:1;text-shadow:0 1px 4px rgba(0,0,0,.4)}
+.lantern .tassel{
+  width:3px;height:calc(30px * var(--s,1));margin:0 auto;
+  background:linear-gradient(var(--gold),transparent);
+  position:relative;
+}
+.lantern .tassel::after{
+  content:"";position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);
+  width:calc(10px * var(--s,1));height:calc(12px * var(--s,1));
+  background:var(--gold);border-radius:0 0 50% 50%;
+}
+@keyframes sway{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
+/* 移动端只留两盏，避免拥挤 */
+.lantern:nth-child(2){--s:.85}
+@media (max-width:480px){.lantern:nth-child(3){display:none}}
+
+/* ---- 祥云 ---- */
+.cloud{
+  position:absolute;pointer-events:none;opacity:.5;
+  color:var(--gold-soft);
+  will-change:transform;
+}
+.cloud svg{width:100%;height:auto}
+.cloud.c1{width:clamp(140px,22vw,300px);top:16%;left:-4%}
+.cloud.c2{width:clamp(120px,18vw,260px);top:38%;right:-3%;opacity:.38}
+.cloud.c3{width:clamp(100px,15vw,220px);bottom:14%;left:8%;opacity:.3}
+
+/* ---- 金箔飘落 ---- */
+.goldfall{position:fixed;inset:0;pointer-events:none;z-index:4;overflow:hidden}
+.goldfall i{
+  position:absolute;top:-4vh;display:block;
+  background:radial-gradient(circle at 35% 35%,var(--gold-soft),var(--gold));
+  border-radius:2px;opacity:0;
+  animation:fall linear infinite;
+  box-shadow:0 0 6px rgba(241,196,15,.5);
+}
+@keyframes fall{
+  0%{opacity:0;transform:translate(0,-4vh) rotate(0deg)}
+  8%{opacity:.9}
+  100%{opacity:.15;transform:translate(var(--sway,30px),106vh) rotate(var(--spin,540deg))}
+}
+
+/* ============ 烟花画布 ============ */
+#fireworks{position:fixed;inset:0;z-index:6;pointer-events:none}
+
+/* ============ 通用区块 ============ */
+.section{padding:clamp(3.5rem,8vw,6.5rem) clamp(1rem,5vw,3rem);position:relative}
+.section-head{text-align:center;margin-bottom:clamp(2rem,5vw,3.5rem)}
+.section-title{
+  font-family:var(--serif);font-weight:900;
+  font-size:clamp(1.7rem,5vw,2.6rem);
+  letter-spacing:.3em;text-indent:.3em;
+  color:var(--red-deep);
+  display:inline-flex;align-items:center;gap:1rem;
+}
+.section-title::before,.section-title::after{
+  content:"";width:clamp(30px,8vw,90px);height:6px;
+  background:
+    repeating-linear-gradient(90deg,
+      var(--gold-dim) 0 8px, transparent 8px 12px,
+      var(--gold-dim) 12px 15px, transparent 15px 24px);
+}
+.section-desc{margin-top:.8rem;color:#7a5c48;font-size:clamp(.85rem,2vw,1rem);letter-spacing:.1em}
+
+/* 滚动淡入 */
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .7s var(--ease),transform .7s var(--ease);transition-delay:var(--rd,0s)}
+.reveal.in{opacity:1;transform:none}
+
+/* ============ 倒计时 ============ */
+#countdown{background:linear-gradient(180deg,var(--paper),var(--paper-dim))}
+.cd-grid{
+  display:flex;justify-content:center;gap:clamp(.6rem,2.5vw,1.6rem);
+  flex-wrap:wrap;
+}
+.cd-unit{
+  min-width:clamp(70px,16vw,120px);
+  background:linear-gradient(180deg,var(--red),var(--red-deep));
+  border:2px solid var(--gold-dim);
+  border-radius:12px;
+  padding:clamp(.8rem,2.5vw,1.4rem) clamp(.6rem,2vw,1.2rem);
+  text-align:center;
+  box-shadow:var(--shadow-lift),inset 0 1px 0 rgba(255,224,130,.35);
+  position:relative;
+}
+.cd-unit::before{
+  content:"";position:absolute;left:8%;right:8%;top:50%;height:1px;
+  background:rgba(0,0,0,.28);
+}
+.cd-val{
+  font-family:var(--serif);font-weight:900;
+  font-size:clamp(1.9rem,7vw,3.4rem);
+  color:var(--gold-soft);
+  text-shadow:0 3px 8px rgba(0,0,0,.35);
+  display:inline-block;min-width:2ch;
+  font-variant-numeric:tabular-nums;
+}
+.cd-val.tick{animation:flip .45s var(--ease)}
+@keyframes flip{from{transform:rotateX(-88deg);opacity:.15}to{transform:rotateX(0);opacity:1}}
+.cd-label{margin-top:.4rem;color:rgba(255,248,231,.85);font-size:clamp(.75rem,1.8vw,.95rem);letter-spacing:.35em;text-indent:.35em}
+.cd-done{
+  font-family:var(--serif);text-align:center;
+  font-size:clamp(1.6rem,5vw,2.6rem);color:var(--red-deep);letter-spacing:.3em;
+}
+
+/* ============ 年俗时间轴 ============ */
+.tl-grid{
+  display:grid;gap:clamp(1rem,3vw,1.8rem);
+  grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));
+  max-width:1200px;margin:0 auto;
+}
+.tl-card{
+  background:#fff;
+  border:1px solid rgba(201,162,39,.4);
+  border-top:4px solid var(--gold-dim);
+  border-radius:10px;
+  padding:1.6rem 1.4rem;
+  box-shadow:0 6px 16px rgba(142,31,20,.08);
+  transition:transform .3s var(--ease),box-shadow .3s var(--ease);
+  position:relative;
+}
+.tl-card:hover{transform:translateY(-8px);box-shadow:var(--shadow-lift)}
+.tl-date{
+  font-family:var(--serif);color:var(--gold-dim);
+  font-size:.9rem;letter-spacing:.2em;
+}
+.tl-name{
+  font-family:var(--serif);font-weight:900;
+  font-size:1.5rem;color:var(--red-deep);
+  margin:.4rem 0 .6rem;letter-spacing:.15em;
+}
+.tl-text{font-size:.9rem;color:#6b5442}
+.tl-card .seal{
+  position:absolute;top:1.1rem;right:1.1rem;
+  width:34px;height:34px;border-radius:6px;
+  background:var(--red);color:var(--gold-soft);
+  font-family:var(--serif);font-size:.95rem;
+  display:flex;align-items:center;justify-content:center;
+  transform:rotate(8deg);
+  box-shadow:0 3px 8px rgba(142,31,20,.3);
+}
+
+/* ============ 祝福语 ============ */
+#wishes{
+  background:
+    radial-gradient(ellipse 60% 80% at 50% 0%,rgba(241,196,15,.12),transparent 60%),
+    linear-gradient(180deg,var(--red-deep),var(--red));
+}
+#wishes .section-title{color:var(--gold-soft)}
+#wishes .section-title::before,#wishes .section-title::after{filter:brightness(1.6)}
+.wish-card{
+  max-width:720px;margin:0 auto;text-align:center;
+  background:rgba(255,248,231,.07);
+  border:1px solid rgba(255,224,130,.35);
+  border-radius:14px;
+  padding:clamp(2rem,6vw,3.2rem) clamp(1.2rem,5vw,3rem);
+  position:relative;
+}
+.wish-card::before,.wish-card::after{
+  content:"";position:absolute;width:26px;height:26px;
+  border:2px solid var(--gold-dim);
+}
+.wish-card::before{top:10px;left:10px;border-right:none;border-bottom:none}
+.wish-card::after{bottom:10px;right:10px;border-left:none;border-top:none}
+.wish-text{
+  font-family:var(--serif);
+  font-size:clamp(1.25rem,4.2vw,2rem);
+  color:var(--paper);letter-spacing:.12em;line-height:1.9;
+  min-height:3.8em;
+  display:flex;align-items:center;justify-content:center;
+  transition:opacity .3s var(--ease),transform .3s var(--ease);
+}
+.wish-text.swap{opacity:0;transform:translateY(12px)}
+.wish-actions{margin-top:1.8rem;display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+.pill-btn{
+  font-family:var(--serif);letter-spacing:.2em;text-indent:.2em;
+  border-radius:999px;padding:.7em 1.9em;font-size:clamp(.9rem,2.2vw,1.05rem);
+  border:1px solid var(--gold);background:transparent;color:var(--gold-soft);
+  transition:all .25s var(--ease);
+}
+.pill-btn:hover{transform:scale(1.06);box-shadow:0 0 22px rgba(241,196,15,.4);background:rgba(241,196,15,.12)}
+.pill-btn.solid{
+  background:linear-gradient(180deg,var(--gold-soft),var(--gold));
+  color:var(--red-deep);border:none;font-weight:700;
+}
+
+/* ============ 红包雨 ============ */
+.rain-wrap{max-width:900px;margin:0 auto}
+.rain-hud{
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.8rem;
+  margin-bottom:1rem;
+}
+.rain-score{
+  display:flex;align-items:center;gap:.5rem;
+  font-family:var(--serif);font-size:clamp(1.1rem,3vw,1.5rem);color:var(--red-deep);
+}
+.rain-score .coin{width:1.3em;height:1.3em;flex:none}
+.rain-timer{
+  font-family:var(--serif);font-size:clamp(1rem,3vw,1.3rem);color:var(--gold-dim);
+  font-variant-numeric:tabular-nums;letter-spacing:.1em;
+}
+.rain-area{
+  position:relative;height:clamp(340px,55vh,460px);
+  border:3px solid var(--gold-dim);border-radius:14px;
+  background:
+    radial-gradient(ellipse 80% 50% at 50% 115%,rgba(231,76,60,.14),transparent 60%),
+    var(--paper);
+  overflow:hidden;
+  touch-action:manipulation;
+}
+.rain-area .idle-tip{
+  position:absolute;inset:0;display:flex;flex-direction:column;gap:1rem;
+  align-items:center;justify-content:center;
+  font-family:var(--serif);color:#8a6a50;letter-spacing:.2em;font-size:1.05rem;
+  text-align:center;padding:1rem;
+}
+.envelope{
+  position:absolute;top:-90px;width:58px;height:76px;
+  border-radius:8px;cursor:pointer;
+  background:linear-gradient(180deg,var(--red-bright),var(--red-deep));
+  border:1px solid var(--gold-dim);
+  box-shadow:0 4px 10px rgba(142,31,20,.35);
+  display:flex;align-items:center;justify-content:center;
+  animation:drop linear forwards;
+  will-change:transform;
+  transition:transform .18s var(--ease),opacity .3s var(--ease);
+}
+.envelope::before{
+  content:"";position:absolute;top:0;left:0;right:0;height:52%;
+  background:linear-gradient(180deg,var(--red),var(--red-bright));
+  border-radius:8px 8px 50% 50%/8px 8px 100% 100%;
+  border-bottom:2px solid var(--gold);
+}
+.envelope .fu{
+  position:relative;z-index:1;width:26px;height:26px;
+  background:var(--gold);border-radius:50%;
+  color:var(--red-deep);font-family:var(--serif);font-weight:900;font-size:.95rem;
+  display:flex;align-items:center;justify-content:center;
+  margin-top:14px;
+  box-shadow:0 2px 5px rgba(0,0,0,.3);
+}
+.envelope:hover{transform:scale(1.12)}
+.envelope.caught{transform:scale(1.5);opacity:0;pointer-events:none}
+@keyframes drop{from{transform:translateY(0) rotate(-4deg)}to{transform:translateY(calc(100vh + 120px)) rotate(5deg)}}
+.rain-result{
+  position:absolute;inset:0;z-index:5;
+  background:rgba(142,31,20,.9);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.8rem;
+  color:var(--paper);text-align:center;padding:1rem;
+  opacity:0;pointer-events:none;transition:opacity .4s var(--ease);
+}
+.rain-result.show{opacity:1;pointer-events:auto}
+.rain-result .num{
+  font-family:var(--serif);font-size:clamp(2.2rem,8vw,3.6rem);
+  color:var(--gold-soft);text-shadow:0 4px 12px rgba(0,0,0,.4);
+}
+.rain-result p{letter-spacing:.2em}
+
+/* ============ 春联与福字 ============ */
+#couplets{background:linear-gradient(180deg,var(--paper-dim),var(--paper))}
+.couplet-stage{
+  max-width:1100px;margin:0 auto;
+  display:flex;justify-content:center;align-items:flex-start;
+  gap:clamp(1.4rem,6vw,4.5rem);flex-wrap:wrap;
+}
+.couplet{
+  writing-mode:vertical-rl;
+  font-family:var(--serif);font-weight:900;
+  font-size:clamp(1.3rem,4vw,2rem);
+  letter-spacing:.5em;
+  color:var(--gold-soft);
+  background:linear-gradient(180deg,var(--red-bright),var(--red-deep));
+  border:3px solid var(--gold-dim);
+  border-radius:8px;
+  padding:1.6em .55em;
+  box-shadow:var(--shadow-lift),inset 0 0 30px rgba(0,0,0,.25);
+  transform-origin:top center;
+  position:relative;overflow:hidden;
+  transition:transform .3s var(--ease);
+}
+.couplet::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.35) 50%,transparent 65%);
+  transform:translateX(-120%);
+}
+.couplet:hover{animation:wobble 1.6s ease-in-out}
+.couplet:hover::after{animation:sheen .9s var(--ease)}
+@keyframes wobble{0%,100%{transform:rotate(0)}25%{transform:rotate(2.2deg)}75%{transform:rotate(-2.2deg)}}
+@keyframes sheen{from{transform:translateX(-120%)}to{transform:translateX(120%)}}
+.fu-block{
+  width:clamp(110px,24vw,170px);height:clamp(110px,24vw,170px);
+  align-self:center;
+  background:linear-gradient(160deg,var(--red-bright),var(--red-deep));
+  border:3px solid var(--gold-dim);
+  border-radius:12px;
+  transform:rotate(45deg);
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:var(--shadow-lift);
+  position:relative;overflow:hidden;
+  margin:clamp(.5rem,2vw,1.5rem);
+}
+.fu-char{
+  transform:rotate(-45deg) rotate(180deg); /* 倒贴福 */
+  font-family:var(--serif);font-weight:900;
+  font-size:clamp(3rem,9vw,5rem);
+  color:var(--gold);
+  text-shadow:0 3px 10px rgba(0,0,0,.4);
+}
+.fu-block::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.3) 50%,transparent 65%);
+  transform:translateX(-120%);
+}
+.fu-block:hover::after{animation:sheen .9s var(--ease)}
+.hengpi{
+  width:100%;text-align:center;margin-top:2rem;
+  font-family:var(--serif);letter-spacing:.4em;text-indent:.4em;
+  color:var(--red-deep);font-size:clamp(1rem,3vw,1.3rem);
+}
+
+/* ============ 页脚 ============ */
+.footer{
+  background:linear-gradient(180deg,var(--red-deep),#5f130b);
+  color:rgba(255,248,231,.8);
+  text-align:center;
+  padding:2.6rem 1rem 2.2rem;
+  font-size:.85rem;letter-spacing:.15em;
+}
+.footer .brand{justify-content:center;margin-bottom:.8rem}
+.back-top{
+  position:fixed;right:clamp(.8rem,3vw,2rem);bottom:clamp(.8rem,3vw,2rem);
+  z-index:40;width:48px;height:48px;border-radius:50%;
+  border:none;background:linear-gradient(180deg,var(--gold-soft),var(--gold));
+  color:var(--red-deep);font-size:1.2rem;font-weight:700;
+  box-shadow:0 6px 16px rgba(0,0,0,.3);
+  opacity:0;pointer-events:none;transform:translateY(14px);
+  transition:all .3s var(--ease);
+}
+.back-top.show{opacity:1;pointer-events:auto;transform:none}
+.back-top:hover{transform:scale(1.1);box-shadow:0 0 22px rgba(241,196,15,.55)}
+
+/* ============ Toast ============ */
+.toast{
+  position:fixed;left:50%;bottom:2.4rem;transform:translate(-50%,20px);
+  z-index:60;background:var(--ink);color:var(--gold-soft);
+  padding:.6rem 1.4rem;border-radius:999px;font-size:.9rem;letter-spacing:.1em;
+  opacity:0;pointer-events:none;transition:all .3s var(--ease);
+  box-shadow:0 8px 24px rgba(0,0,0,.35);
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ============ 铜钱图标（SVG 复用） ============ */
+
+/* ============ 纹样 · 角花 · 装饰 ============ */
+.svg-defs{position:absolute;width:0;height:0;overflow:hidden}
+.corner-orn{position:absolute;width:clamp(42px,6vw,78px);aspect-ratio:1;color:var(--gold-dim);opacity:.5;pointer-events:none;z-index:1}
+.corner-orn.tl{top:1.1rem;left:1.1rem}
+.corner-orn.tr{top:1.1rem;right:1.1rem;transform:scaleX(-1)}
+.corner-orn.bl{bottom:1.1rem;left:1.1rem;transform:scaleY(-1)}
+.corner-orn.br{bottom:1.1rem;right:1.1rem;transform:scale(-1)}
+.plum-branch{position:absolute;pointer-events:none;width:clamp(90px,13vw,170px);aspect-ratio:160/220;opacity:.85;z-index:1}
+.pb-l{left:1.5%;top:26%}
+.pb-r{right:1.5%;top:26%;transform:scaleX(-1)}
+@media (max-width:899px){.plum-branch{display:none}}
+
+/* 倒计时相框与信息行 */
+.cd-frame{max-width:820px;margin:0 auto;position:relative;padding:clamp(1.2rem,3.5vw,2.4rem) clamp(.8rem,3vw,2rem)}
+.cd-frame::before,.cd-frame::after{content:"";position:absolute;width:36px;height:36px;border:2px solid var(--gold-dim)}
+.cd-frame::before{top:0;left:0;border-right:none;border-bottom:none}
+.cd-frame::after{bottom:0;right:0;border-left:none;border-top:none}
+.cd-info{margin-top:1.4rem;text-align:center;color:#7a5c48;font-size:clamp(.8rem,2vw,.98rem);letter-spacing:.12em}
+.cd-info .dot{color:var(--gold-dim);margin:0 .5em}
+
+/* 时间轴：轴线 / 图标 / 习俗签 */
+@media (min-width:900px){
+  .tl-grid{margin-top:2.4rem}
+  .tl-grid::before{content:"";position:absolute;top:-1.4rem;left:5%;right:5%;height:2px;background:linear-gradient(90deg,transparent,var(--gold-dim) 10%,var(--gold-dim) 90%,transparent)}
+  .tl-card::before{content:"";position:absolute;top:-1.4rem;left:50%;width:12px;height:12px;transform:translate(-50%,-45%) rotate(45deg);background:var(--red);border:2px solid var(--gold-dim)}
+}
+.tl-icon{width:46px;height:46px;color:var(--red);margin-bottom:.7rem}
+.tl-icon svg{width:100%;height:100%}
+.tl-chips{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:1rem}
+.tl-chips span{font-size:.75rem;letter-spacing:.08em;color:var(--red-deep);background:rgba(241,196,15,.16);border:1px solid rgba(201,162,39,.45);border-radius:999px;padding:.12em .75em}
+
+/* 祝福语分类 */
+.wish-tabs{display:flex;justify-content:center;gap:.55rem;flex-wrap:wrap;margin-bottom:1.7rem}
+.wish-tab{border:1px solid rgba(255,224,130,.5);background:transparent;color:var(--gold-soft);border-radius:999px;padding:.35em 1.25em;font-size:.9rem;letter-spacing:.15em;transition:all .25s var(--ease)}
+.wish-tab:hover{background:rgba(241,196,15,.15);transform:translateY(-2px)}
+.wish-tab.active{background:linear-gradient(180deg,var(--gold-soft),var(--gold));color:var(--red-deep);border-color:transparent;font-weight:700}
+.wish-from{margin-top:1.1rem;color:rgba(255,248,231,.6);font-size:.82rem;letter-spacing:.25em}
+
+/* 红包雨：铜钱纹样底与规则 */
+.rain-area{background:
+  radial-gradient(circle,rgba(201,162,39,.14) 5px,transparent 6px) 0 0/54px 54px,
+  radial-gradient(ellipse 80% 50% at 50% 115%,rgba(231,76,60,.14),transparent 60%),
+  var(--paper)}
+.rain-coin{position:absolute;width:64px;aspect-ratio:1;color:var(--gold-dim);opacity:.28;pointer-events:none}
+.rc1{top:10px;left:10px}
+.rc2{bottom:10px;right:10px;transform:rotate(18deg)}
+.rain-rules{margin-top:1rem;text-align:center;color:#8a6a50;font-size:.85rem;letter-spacing:.1em}
+
+/* 春联横批匾额与换联 */
+.hengpi{width:auto;display:table;margin:0 auto clamp(1.6rem,4vw,2.6rem);font-family:var(--serif);font-weight:900;font-size:clamp(1.15rem,3.6vw,1.7rem);letter-spacing:.5em;text-indent:.5em;color:var(--gold-soft);background:linear-gradient(180deg,var(--red-bright),var(--red-deep));border:3px solid var(--gold-dim);border-radius:8px;padding:.45em 1.5em;box-shadow:var(--shadow-lift)}
+.couplet-stage{flex-direction:row-reverse}
+.couplet-pair-nav{display:flex;justify-content:center;gap:.6rem;flex-wrap:wrap;margin-top:2.2rem}
+.pair-btn{border:1px solid rgba(201,162,39,.6);background:#fff;color:var(--red-deep);border-radius:999px;padding:.35em 1.2em;font-size:.88rem;letter-spacing:.12em;transition:all .25s var(--ease)}
+.pair-btn:hover{transform:translateY(-2px);box-shadow:0 6px 14px rgba(142,31,20,.15)}
+.pair-btn.active{background:linear-gradient(180deg,var(--red-bright),var(--red-deep));color:var(--gold-soft);border-color:var(--gold-dim)}
+
+/* 页脚装饰 */
+.footer-divider{height:8px;width:min(300px,64%);margin:1.3rem auto;background:repeating-linear-gradient(90deg,var(--gold-dim) 0 10px,transparent 10px 15px,var(--gold-dim) 15px 18px,transparent 18px 27px);opacity:.55}
+.footer-links{display:flex;justify-content:center;gap:1.5rem;flex-wrap:wrap;margin-top:1rem;font-size:.85rem}
+.footer-links a{letter-spacing:.15em;transition:color .25s var(--ease)}
+.footer-links a:hover{color:var(--gold-soft)}
+.footer-seal{width:64px;height:64px;margin:1.3rem auto 0;border-radius:10px;background:var(--red);border:2px solid var(--gold-dim);color:var(--gold-soft);font-family:var(--serif);font-size:.85rem;display:flex;align-items:center;justify-content:center;transform:rotate(-4deg);letter-spacing:.15em;box-shadow:0 4px 12px rgba(0,0,0,.3)}
+.footer-note{margin-top:1rem;opacity:.7}
+
+.couplet-stage{flex-wrap:wrap;transition:opacity .3s var(--ease)}
+.couplet-stage.swap{opacity:0}
+.pair-btn{font-family:var(--serif)}
+
+/* ============ 响应式 ============ */
+@media (max-width:767px){
+  .nav-links a{display:none}
+  .nav-links{gap:.5rem}
+  .nav-links a.keep{display:inline-block}
+}
+@media (max-width:374px){
+  .brand{letter-spacing:.15em}
+}
+
+/* ============ 减少动态 ============ */
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .lantern,.goldfall i,.scroll-hint,.cloud,.hero-title,.hero-sub,.hero-bless,.fire-btn{animation:none!important}
+  .reveal{opacity:1;transform:none;transition:none}
+  .wish-text,.couplet-stage{transition:none}
+  .envelope{animation-duration:6s!important}
+}
+</style>
+</head>
+<body>
+
+<!-- ======== 纹样符号库（内联复用，零外部图片） ======== -->
+<svg class="svg-defs" aria-hidden="true" focusable="false">
+  <defs>
+    <g id="ico-blossom">
+      <circle cx="0" cy="-7" r="5.2"/><circle cx="6.7" cy="-2.2" r="5.2"/><circle cx="4.2" cy="5.8" r="5.2"/><circle cx="-4.2" cy="5.8" r="5.2"/><circle cx="-6.7" cy="-2.2" r="5.2"/>
+    </g>
+    <symbol id="ico-coin" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="11" fill="none" stroke="currentColor" stroke-width="2"/>
+      <rect x="9" y="9" width="6" height="6" fill="currentColor"/>
+    </symbol>
+    <symbol id="ico-corner" viewBox="0 0 60 60">
+      <path d="M3 57 V11 Q3 3 11 3 H57" fill="none" stroke="currentColor" stroke-width="3"/>
+      <path d="M13 57 V19 Q13 13 19 13 H57" fill="none" stroke="currentColor" stroke-width="2" opacity=".55"/>
+      <circle cx="11" cy="11" r="3" fill="currentColor"/>
+    </symbol>
+    <symbol id="ico-plum-branch" viewBox="0 0 160 220">
+      <g fill="none" stroke="#8a5a44" stroke-linecap="round">
+        <path d="M14 212 Q42 152 38 112 Q36 82 62 54 Q80 34 86 10" stroke-width="4.5"/>
+        <path d="M38 112 Q62 106 88 88" stroke-width="3"/>
+        <path d="M62 54 Q46 46 36 30" stroke-width="3"/>
+        <path d="M46 158 Q64 150 78 152" stroke-width="2.5"/>
+      </g>
+      <g fill="#E08A80">
+        <g transform="translate(86,10)"><use href="#ico-blossom"/></g>
+        <g transform="translate(62,54)"><use href="#ico-blossom"/></g>
+        <g transform="translate(36,30)"><use href="#ico-blossom"/></g>
+        <g transform="translate(38,112)"><use href="#ico-blossom"/></g>
+        <g transform="translate(88,88)"><use href="#ico-blossom"/></g>
+        <g transform="translate(78,152)"><use href="#ico-blossom"/></g>
+      </g>
+      <g fill="#F1C40F">
+        <circle cx="86" cy="10" r="2.4"/><circle cx="62" cy="54" r="2.4"/><circle cx="36" cy="30" r="2.4"/><circle cx="38" cy="112" r="2.4"/><circle cx="88" cy="88" r="2.4"/><circle cx="78" cy="152" r="2.4"/>
+      </g>
+    </symbol>
+  </defs>
+</svg>
+
+<!-- ======== 顶部导航 ======== -->
+<nav class="nav" aria-label="页面导航">
+  <a class="brand" href="#hero" aria-label="新春大吉 · 回到首屏">
+    <svg class="coin" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="none" stroke="currentColor" stroke-width="2"/><rect x="9" y="9" width="6" height="6" fill="currentColor"/></svg>
+    新春大吉
+  </a>
+  <div class="nav-links">
+    <a href="#countdown" class="keep">倒计时</a>
+    <a href="#timeline">年俗</a>
+    <a href="#wishes">祝福</a>
+    <a href="#rain">红包雨</a>
+    <a href="#couplets">春联</a>
+    <button class="music-btn" id="musicBtn" aria-pressed="false" aria-label="背景音乐开关">
+      <svg class="icon-on" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3h-6z"/></svg>
+      <svg class="icon-off" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z" opacity=".9"/></svg>
+      <span id="musicLabel">音乐</span>
+    </button>
+    <div class="music-menu-wrap">
+      <button class="music-btn" id="musicMenuBtn" aria-haspopup="true" aria-expanded="false" aria-label="选择曲目">
+        ♪ 曲目
+      </button>
+      <ul class="music-menu" id="musicMenu" hidden>
+        <li><button data-track="synth" class="active">合成小调（内置）</button></li>
+        <li><button data-track="01">01 · 鞭炮齐鸣</button></li>
+        <li><button data-track="02">02 · 锣鼓迎宾</button></li>
+        <li><button data-track="03">03 · 锣鼓欢腾</button></li>
+        <li><button data-track="04">04 · 龙腾狮舞</button></li>
+        <li><button data-track="05">05 · 金毛狮</button></li>
+        <li><button data-track="06">06 · 社庆笙鼓</button></li>
+        <li><button data-track="07">07 · 火炮喧天</button></li>
+        <li><button data-track="08">08 · 锣鼓收尾</button></li>
+        <li><button data-track="09">09 · 祝福你</button></li>
+        <li class="menu-divider" aria-hidden="true"></li>
+        <li><button data-track="auto" class="active">♪ 随滚动自动切换</button></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- ======== 金箔飘落层 ======== -->
+<div class="goldfall" id="goldfall" aria-hidden="true"></div>
+
+<!-- ======== 烟花画布 ======== -->
+<canvas id="fireworks" aria-hidden="true"></canvas>
+
+<!-- ======== 首屏 Hero ======== -->
+<header class="hero" id="hero">
+  <!-- 灯笼 -->
+  <div class="lanterns" aria-hidden="true">
+    <div class="lantern" style="--d:0s">
+      <div class="string"></div><div class="cap"></div>
+      <div class="body"><span>春</span></div>
+      <div class="cap"></div><div class="tassel"></div>
+    </div>
+    <div class="lantern" style="--d:-1.6s">
+      <div class="string"></div><div class="cap"></div>
+      <div class="body"><span>福</span></div>
+      <div class="cap"></div><div class="tassel"></div>
+    </div>
+    <div class="lantern" style="--d:-3.1s">
+      <div class="string"></div><div class="cap"></div>
+      <div class="body"><span>吉</span></div>
+      <div class="cap"></div><div class="tassel"></div>
+    </div>
+  </div>
+
+  <!-- 祥云（视差） -->
+  <div class="cloud c1" data-speed="0.06" aria-hidden="true">
+    <svg viewBox="0 0 200 80" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round">
+      <path d="M20 60 Q20 40 40 40 Q42 22 62 26 Q72 10 92 18 Q110 6 122 22 Q142 16 148 34 Q170 32 172 50 Q186 54 182 64" />
+      <path d="M46 60 Q60 48 76 56 M104 46 Q120 38 134 48 M150 56 Q162 50 170 58" opacity=".7"/>
+    </svg>
+  </div>
+  <div class="cloud c2" data-speed="-0.045" aria-hidden="true">
+    <svg viewBox="0 0 200 80" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round">
+      <path d="M20 60 Q20 40 40 40 Q42 22 62 26 Q72 10 92 18 Q110 6 122 22 Q142 16 148 34 Q170 32 172 50 Q186 54 182 64"/>
+      <path d="M46 60 Q60 48 76 56 M104 46 Q120 38 134 48" opacity=".7"/>
+    </svg>
+  </div>
+  <div class="cloud c3" data-speed="0.03" aria-hidden="true">
+    <svg viewBox="0 0 200 80" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round">
+      <path d="M20 60 Q20 40 40 40 Q42 22 62 26 Q72 10 92 18 Q110 6 122 22 Q142 16 148 34 Q170 32 172 50"/>
+    </svg>
+  </div>
+
+  <h1 class="hero-title">新年快乐</h1>
+  <p class="hero-sub"><span class="year" id="heroYear">2027</span> · <span id="heroZodiac">丁未羊年</span></p>
+  <p class="hero-bless">五福临门 · 万事胜意 · 阖家团圆</p>
+  <button class="fire-btn" id="fireBtn">放 烟 花</button>
+  <div class="scroll-hint" aria-hidden="true">下滑接福气 ▾</div>
+</header>
+
+<!-- ======== 春节倒计时 ======== -->
+<section class="section" id="countdown" aria-labelledby="cdTitle">
+  <svg class="plum-branch pb-l" viewBox="0 0 160 220" aria-hidden="true"><use href="#ico-plum-branch"/></svg>
+  <svg class="plum-branch pb-r" viewBox="0 0 160 220" aria-hidden="true"><use href="#ico-plum-branch"/></svg>
+  <div class="section-head reveal">
+    <h2 class="section-title" id="cdTitle">春节倒计时</h2>
+    <p class="section-desc">钟声将响，福气已在路上</p>
+  </div>
+  <div class="cd-frame reveal" style="--rd:.1s">
+    <svg class="corner-orn tl" viewBox="0 0 60 60" aria-hidden="true"><use href="#ico-corner"/></svg>
+    <svg class="corner-orn tr" viewBox="0 0 60 60" aria-hidden="true"><use href="#ico-corner"/></svg>
+    <svg class="corner-orn bl" viewBox="0 0 60 60" aria-hidden="true"><use href="#ico-corner"/></svg>
+    <svg class="corner-orn br" viewBox="0 0 60 60" aria-hidden="true"><use href="#ico-corner"/></svg>
+    <div class="cd-grid" id="cdGrid" role="timer" aria-live="polite">
+      <div class="cd-unit"><span class="cd-val" id="cdD">--</span><div class="cd-label">天</div></div>
+      <div class="cd-unit"><span class="cd-val" id="cdH">--</span><div class="cd-label">时</div></div>
+      <div class="cd-unit"><span class="cd-val" id="cdM">--</span><div class="cd-label">分</div></div>
+      <div class="cd-unit"><span class="cd-val" id="cdS">--</span><div class="cd-label">秒</div></div>
+    </div>
+    <div class="cd-done" id="cdDone" hidden>🎊 新春快乐 · 阖家团圆 🎊</div>
+    <p class="cd-info">
+      <span id="cdTarget">目标 · 2027-02-06 正月初一</span>
+      <span class="dot" aria-hidden="true">·</span><span id="cdGanzhi">丁未羊年</span>
+      <span class="dot" aria-hidden="true">·</span><span>除夕 <span id="cdEve">2027-02-05</span> 记得回家吃饭</span>
+    </p>
+  </div>
+</section>
+
+<!-- ======== 年俗时间轴 ======== -->
+<section class="section" id="timeline" aria-labelledby="tlTitle">
+  <div class="section-head reveal">
+    <h2 class="section-title" id="tlTitle">年俗时间轴</h2>
+    <p class="section-desc">从腊月廿三到正月十五，年味一路铺陈</p>
+  </div>
+  <div class="tl-grid" style="position:relative">
+    <article class="tl-card reveal" style="--rd:0s">
+      <div class="seal" aria-hidden="true">祭</div>
+      <div class="tl-icon" aria-hidden="true">
+        <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M10 20 Q10 12 16 12 Q18 6 24 8 Q30 6 32 12 Q38 12 38 20 Z"/>
+          <path d="M14 20 V34 M34 20 V34 M24 20 V38"/>
+          <path d="M10 34 H38"/>
+          <path d="M16 40 h16" stroke-dasharray="3 4"/>
+        </svg>
+      </div>
+      <div class="tl-date">腊月廿三 · 北方</div>
+      <h3 class="tl-name">小年 · 祭灶</h3>
+      <p class="tl-text">糖瓜祭灶，新年来到。一碗糖水黏住灶王爷的嘴，「上天言好事，下界保平安」，扫尘洁屋、剪窗花，把旧岁的尘灰都扫出门去。</p>
+      <div class="tl-chips"><span>祭灶王</span><span>吃糖瓜</span><span>扫房子</span><span>剪窗花</span></div>
+    </article>
+    <article class="tl-card reveal" style="--rd:.12s">
+      <div class="seal" aria-hidden="true">守</div>
+      <div class="tl-icon" aria-hidden="true">
+        <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 26 Q6 16 24 16 Q42 16 42 26 Q42 30 38 30 H10 Q6 30 6 26 Z"/>
+          <path d="M24 16 V10 M20 10 h8"/>
+          <path d="M10 30 Q12 38 24 38 Q36 38 38 30"/>
+          <path d="M16 42 Q24 45 32 42" stroke-dasharray="2 4"/>
+        </svg>
+      </div>
+      <div class="tl-date">腊月三十（廿八至廿九亦有）</div>
+      <h3 class="tl-name">除夕 · 守岁</h3>
+      <p class="tl-text">年夜饭灯火通明，一家人围炉守岁。饺子包进铜钱，谁吃到谁的运势最旺；灯火彻夜不灭，寓意为长辈留住岁月。</p>
+      <div class="tl-chips"><span>年夜饭</span><span>包饺子</span><span>守岁</span><span>发压岁钱</span><span>看春晚</span></div>
+    </article>
+    <article class="tl-card reveal" style="--rd:.24s">
+      <div class="seal" aria-hidden="true">拜</div>
+      <div class="tl-icon" aria-hidden="true">
+        <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="12" y="16" width="24" height="18" rx="2"/>
+          <path d="M12 25 h24 M24 16 v18"/>
+          <path d="M24 16 Q18 8 12 12 Q10 16 16 17"/>
+          <path d="M24 16 Q30 8 36 12 Q38 16 32 17"/>
+          <path d="M8 40 l6 -4 M40 40 l-6 -4" stroke-dasharray="2 3"/>
+        </svg>
+      </div>
+      <div class="tl-date">正月初一</div>
+      <h3 class="tl-name">新年 · 拜年</h3>
+      <p class="tl-text">开门爆竹辞旧岁，新衣新礼贺新年。晚辈给长辈叩首问安，长辈回以压岁钱；一句「过年好」，走到哪儿都是福气。</p>
+      <div class="tl-chips"><span>贴春联</span><span>放爆竹</span><span>拜大年</span><span>压岁钱</span><span>穿新衣</span></div>
+    </article>
+    <article class="tl-card reveal" style="--rd:.36s">
+      <div class="seal" aria-hidden="true">灯</div>
+      <div class="tl-icon" aria-hidden="true">
+        <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <ellipse cx="24" cy="22" rx="12" ry="9"/>
+          <path d="M24 13 v18 M16 15 Q14 22 16 29 M32 15 Q34 22 32 29"/>
+          <path d="M24 31 v4 M20 35 h8 M24 39 v5"/>
+          <path d="M6 10 v6 M3 13 h6" opacity=".7"/>
+        </svg>
+      </div>
+      <div class="tl-date">正月十五</div>
+      <h3 class="tl-name">元宵 · 灯会</h3>
+      <p class="tl-text">花灯如昼，灯谜盈街，舞龙舞狮敲锣打鼓。一碗黑芝麻汤圆下肚，年的余味在甜里慢慢收场。</p>
+      <div class="tl-chips"><span>赏花灯</span><span>猜灯谜</span><span>吃汤圆</span><span>舞龙狮</span><span>踩高跷</span></div>
+    </article>
+  </div>
+</section>
+
+<!-- ======== 祝福语 ======== -->
+<section class="section" id="wishes" aria-labelledby="wTitle">
+  <div class="section-head reveal">
+    <h2 class="section-title" id="wTitle">新春祝福语</h2>
+  </div>
+  <div class="wish-tabs reveal" role="tablist" aria-label="祝福语分类">
+    <button class="wish-tab active" data-cat="all" role="tab" aria-selected="true">通用</button>
+    <button class="wish-tab" data-cat="family" role="tab" aria-selected="false">送长辈</button>
+    <button class="wish-tab" data-cat="friend" role="tab" aria-selected="false">送朋友</button>
+    <button class="wish-tab" data-cat="love" role="tab" aria-selected="false">送爱人</button>
+  </div>
+  <div class="wish-card reveal" style="--rd:.1s">
+    <svg class="corner-orn tl" viewBox="0 0 60 60" aria-hidden="true"><use href="#ico-corner"/></svg>
+    <svg class="corner-orn br" viewBox="0 0 60 60" aria-hidden="true"><use href="#ico-corner"/></svg>
+    <p class="wish-text" id="wishText" aria-live="polite">岁岁常欢愉，年年皆胜意。</p>
+    <p class="wish-from">—— 新春大吉 · 敬贺 ——</p>
+    <div class="wish-actions">
+      <button class="pill-btn solid" id="wishNext">换一句</button>
+      <button class="pill-btn" id="wishCopy">复制祝福语</button>
+    </div>
+  </div>
+</section>
+
+<!-- ======== 红包雨 ======== -->
+<section class="section" id="rain" aria-labelledby="rTitle">
+  <div class="section-head reveal">
+    <h2 class="section-title" id="rTitle">红包雨互动</h2>
+    <p class="section-desc">30 秒内点中红包，接住满满好运</p>
+  </div>
+  <div class="rain-wrap reveal" style="--rd:.1s">
+    <div class="rain-hud">
+      <div class="rain-score">
+        <svg class="coin" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="none" stroke="#C9A227" stroke-width="2.4"/><rect x="9" y="9" width="6" height="6" fill="#C9A227"/></svg>
+        已接住 <strong id="rainScore">0.00</strong> 元
+      </div>
+      <div class="rain-timer" id="rainTimer" aria-live="polite">剩余 30 秒</div>
+    </div>
+    <div class="rain-area" id="rainArea">
+      <svg class="rain-coin rc1" viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-coin"/></svg>
+      <svg class="rain-coin rc2" viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-coin"/></svg>
+      <div class="idle-tip" id="rainIdle">
+        <p>红包马上从天而降</p>
+        <button class="pill-btn solid" id="rainStart" style="color:#8E1F14">开始接红包</button>
+      </div>
+      <div class="rain-result" id="rainResult">
+        <p id="rainResultTitle">手气结算</p>
+        <div class="num" id="rainResultNum">0.00 元</div>
+        <p id="rainResultMsg"></p>
+        <button class="pill-btn solid" id="rainAgain">再来一次</button>
+      </div>
+    </div>
+    <p class="rain-rules">每局 30 秒 · 红包金额 0.88 ~ 288.88 元（手气越大越难得）· 点中即入账 · 手机触屏同样可玩</p>
+  </div>
+</section>
+
+<!-- ======== 春联与福字 ======== -->
+<section class="section" id="couplets" aria-labelledby="cTitle">
+  <div class="section-head reveal">
+    <h2 class="section-title" id="cTitle">春联 · 福字</h2>
+    <p class="section-desc">天增岁月人增寿，春满乾坤福满门</p>
+  </div>
+  <div class="couplet-stage reveal" style="--rd:.1s" id="coupletStage">
+    <div class="couplet" id="coupletUp" aria-label="上联">天增岁月人增寿</div>
+    <div class="fu-block" role="img" aria-label="倒贴福字，寓意福到"><span class="fu-char" aria-hidden="true">福</span></div>
+    <div class="couplet" id="coupletDown" aria-label="下联">春满乾坤福满门</div>
+  </div>
+  <h3 class="hengpi reveal" style="--rd:.15s" id="hengpiBoard">福到人间</h3>
+  <div class="couplet-pair-nav reveal" style="--rd:.2s" role="tablist" aria-label="选择春联">
+    <button class="pair-btn active" data-pair="0" role="tab" aria-selected="true">经典通用</button>
+    <button class="pair-btn" data-pair="1" role="tab" aria-selected="false">迎春接福</button>
+    <button class="pair-btn" data-pair="2" role="tab" aria-selected="false">家宅平安</button>
+  </div>
+</section>
+
+<!-- ======== 页脚 ======== -->
+<footer class="footer">
+  <div class="brand" aria-hidden="true">
+    <svg class="coin" viewBox="0 0 24 24"><use href="#ico-coin"/></svg>
+    新春大吉
+  </div>
+  <div class="footer-divider" aria-hidden="true"></div>
+  <nav class="footer-links" aria-label="页脚导航">
+    <a href="#countdown">春节倒计时</a>
+    <a href="#timeline">年俗时间轴</a>
+    <a href="#wishes">新春祝福语</a>
+    <a href="#rain">红包雨</a>
+    <a href="#couplets">春联福字</a>
+  </nav>
+  <div class="footer-seal" aria-hidden="true">新春<br>大吉</div>
+  <p class="footer-note">© 2027 新春大吉 · 恭贺新禧 · 万事如意 · 本页为纯前端演示，红金纹样皆手绘 CSS/SVG</p>
+</footer>
+
+<button class="back-top" id="backTop" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+'use strict';
+/* =========================================================
+ * 配置区
+ * =======================================================*/
+// 春节目标时间（下一个农历正月初一，可按需修改；过时则显示"新春快乐"）
+const SPRING_FESTIVAL = '2027-02-06T00:00:00+08:00'; // 丁未羊年正月初一
+// 备选：2026-02-17T00:00:00+08:00（丙午马年）
+
+const REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* =========================================================
+ * 工具函数
+ * =======================================================*/
+const $ = (sel) => document.querySelector(sel);
+const rand = (min, max) => Math.random() * (max - min) + min;
+const randInt = (min, max) => Math.floor(rand(min, max + 1));
+
+// Toast 提示
+const toast = (() => {
+  const el = $('#toast');
+  let timer = null;
+  return (msg) => {
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(timer);
+    timer = setTimeout(() => el.classList.remove('show'), 2000);
+  };
+})();
+
+/* =========================================================
+ * 生肖干支（以春节目标日期为锚点自动推导）
+ * 公式：正月初一所在公历年 y 的干支序号 = (y - 4) mod 60
+ * =======================================================*/
+const ZODIAC = ['鼠','牛','虎','兔','龙','蛇','马','羊','猴','鸡','狗','猪'];
+const STEMS = ['甲','乙','丙','丁','戊','己','庚','辛','壬','癸'];
+const BRANCHES = ['子','丑','寅','卯','辰','巳','午','未','申','酉','戌','亥'];
+
+function ganzhiOf(year) {
+  const gz = (((year - 4) % 60) + 60) % 60;
+  return STEMS[gz % 10] + BRANCHES[gz % 12] + ZODIAC[gz % 12] + '年';
+}
+
+const FY_YEAR = new Date(SPRING_FESTIVAL).getFullYear(); // 春节所属农历年
+$('#heroYear').textContent = FY_YEAR;
+$('#heroZodiac').textContent = ganzhiOf(FY_YEAR);
+$('#cdGanzhi').textContent = ganzhiOf(FY_YEAR);
+(() => {
+  const iso = SPRING_FESTIVAL.slice(0, 10);
+  const eve = new Date(new Date(SPRING_FESTIVAL).getTime() - 864e5);
+  $('#cdTarget').textContent = '目标 · ' + iso + ' 正月初一';
+  $('#cdEve').textContent = eve.getFullYear() + '-' +
+    String(eve.getMonth() + 1).padStart(2, '0') + '-' +
+    String(eve.getDate()).padStart(2, '0');
+})();
+
+/* =========================================================
+ * 金箔飘落（环境层，尊重减少动态）
+ * =======================================================*/
+(() => {
+  if (REDUCED) return;
+  const layer = $('#goldfall');
+  const frag = document.createDocumentFragment();
+  for (let i = 0; i < 22; i++) {
+    const p = document.createElement('i');
+    const size = rand(4, 9);
+    p.style.left = rand(0, 100) + '%';
+    p.style.width = size + 'px';
+    p.style.height = size * rand(1, 1.8) + 'px';
+    p.style.setProperty('--sway', rand(-60, 60) + 'px');
+    p.style.setProperty('--spin', randInt(180, 720) + 'deg');
+    p.style.animationDuration = rand(9, 18) + 's';
+    p.style.animationDelay = -rand(0, 18) + 's';
+    frag.appendChild(p);
+  }
+  layer.appendChild(frag);
+})();
+
+/* =========================================================
+ * 祥云视差滚动
+ * =======================================================*/
+(() => {
+  if (REDUCED) return;
+  const clouds = document.querySelectorAll('.cloud');
+  let ticking = false;
+  const update = () => {
+    const sy = window.scrollY;
+    clouds.forEach(c => {
+      const speed = parseFloat(c.dataset.speed) || 0.05;
+      c.style.transform = 'translateX(' + (sy * speed) + 'px)';
+    });
+    ticking = false;
+  };
+  window.addEventListener('scroll', () => {
+    if (!ticking) { ticking = true; requestAnimationFrame(update); }
+  }, { passive: true });
+})();
+
+/* =========================================================
+ * Canvas 烟花
+ * =======================================================*/
+const Fireworks = (() => {
+  const canvas = $('#fireworks');
+  const ctx = canvas.getContext('2d');
+  let W = 0, H = 0, dpr = 1;
+  const shells = [];     // 上升的弹体
+  const particles = [];  // 爆炸粒子
+  const MAX_PARTICLES = 650;
+  const GRAVITY = 0.055;
+  let rafId = null;
+  let running = false;
+
+  // 配色池：鎏金 / 中国红 / 橙 / 粉
+  const HUES = [46, 46, 40, 4, 352, 22, 320];
+
+  function resize() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = window.innerWidth; H = window.innerHeight;
+    canvas.width = W * dpr; canvas.height = H * dpr;
+    canvas.style.width = W + 'px'; canvas.style.height = H + 'px';
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  function explode(x, y) {
+    if (particles.length > MAX_PARTICLES) return;
+    const hue = HUES[randInt(0, HUES.length - 1)];
+    const count = randInt(55, 85);
+    for (let i = 0; i < count; i++) {
+      const angle = (Math.PI * 2 * i) / count + rand(-0.1, 0.1);
+      const speed = rand(1.5, 6.5);
+      particles.push({
+        x, y,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed,
+        life: randInt(50, 90),
+        maxLife: 90,
+        hue: hue + randInt(-14, 14),
+        size: rand(1.2, 2.6)
+      });
+    }
+  }
+
+  function launch(tx, ty) {
+    const x = tx != null ? tx + rand(-30, 30) : rand(W * 0.2, W * 0.8);
+    const targetY = ty != null ? ty : rand(H * 0.15, H * 0.45);
+    shells.push({
+      x, y: H,
+      vx: rand(-0.6, 0.6),
+      targetY,
+      speed: rand(9, 12),
+      hue: HUES[randInt(0, HUES.length - 1)]
+    });
+  }
+
+  function loop() {
+    // 空场即停：没有弹体和粒子时关闭循环，画布保持全透明
+    if (shells.length === 0 && particles.length === 0) {
+      ctx.clearRect(0, 0, W, H);
+      running = false;
+      return;
+    }
+    // 拖尾：用 destination-out 让已有像素透明衰减，画布不会积深色底
+    ctx.globalCompositeOperation = 'destination-out';
+    ctx.fillStyle = 'rgba(0, 0, 0, 0.18)';
+    ctx.fillRect(0, 0, W, H);
+    ctx.globalCompositeOperation = 'source-over';
+
+    // 上升弹体
+    for (let i = shells.length - 1; i >= 0; i--) {
+      const s = shells[i];
+      s.y -= s.speed;
+      s.x += s.vx;
+      ctx.beginPath();
+      ctx.arc(s.x, s.y, 2.2, 0, Math.PI * 2);
+      ctx.fillStyle = 'hsl(' + s.hue + ' 95% 70%)';
+      ctx.fill();
+      if (s.y <= s.targetY) {
+        explode(s.x, s.y);
+        shells.splice(i, 1);
+      }
+    }
+
+    // 粒子
+    for (let i = particles.length - 1; i >= 0; i--) {
+      const p = particles[i];
+      p.vy += GRAVITY;
+      p.vx *= 0.985; p.vy *= 0.985;
+      p.x += p.vx; p.y += p.vy;
+      p.life--;
+      if (p.life <= 0 || p.y > H + 20) { particles.splice(i, 1); continue; }
+      const alpha = Math.max(p.life / p.maxLife, 0);
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+      ctx.fillStyle = 'hsla(' + p.hue + ' 95% ' + (55 + alpha * 25) + '%,' + alpha + ')';
+      ctx.fill();
+    }
+
+    rafId = requestAnimationFrame(loop);
+  }
+
+  function start() {
+    if (running) return;
+    running = true;
+    rafId = requestAnimationFrame(loop);
+  }
+  function stop() {
+    running = false;
+    cancelAnimationFrame(rafId);
+  }
+  // 页面从后台切回时：有存货才继续，没存货不启动
+  function resumeIfBusy() {
+    if (shells.length > 0 || particles.length > 0) start();
+  }
+
+  function fireBarrage(n) {
+    if (REDUCED) { toast('已按系统设置关闭烟花动效'); return; }
+    for (let i = 0; i < n; i++) {
+      setTimeout(() => { launch(); start(); }, i * 260);
+    }
+    start();
+  }
+
+  resize();
+  window.addEventListener('resize', resize);
+
+  // 点击空白处发射（避开交互元素）
+  document.addEventListener('click', (e) => {
+    if (REDUCED) return;
+    if (e.target.closest('a,button,input,.envelope,.rain-area,.tl-card,.wish-card,.couplet,.fu-block,nav')) return;
+    launch(e.clientX, e.clientY);
+    start();
+  });
+
+  return { fireBarrage, start, stop, resumeIfBusy };
+})();
+
+// 「放烟花」按钮：三连发
+$('#fireBtn').addEventListener('click', () => Fireworks.fireBarrage(4));
+
+/* =========================================================
+ * 页面隐藏时暂停动画（性能）
+ * =======================================================*/
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) {
+    Fireworks.stop();
+    Rain.pause();
+  } else {
+    // 只有画布上还有弹体/粒子时才恢复循环，避免空转糊屏
+    Fireworks.resumeIfBusy();
+    Rain.resume();
+  }
+});
+
+/* =========================================================
+ * 春节倒计时（翻牌效果）
+ * =======================================================*/
+const Countdown = (() => {
+  const target = new Date(SPRING_FESTIVAL).getTime();
+  const els = { d: $('#cdD'), h: $('#cdH'), m: $('#cdM'), s: $('#cdS') };
+  const grid = $('#cdGrid');
+  const done = $('#cdDone');
+  let timer = null;
+
+  function setVal(el, val) {
+    if (el.textContent !== val) {
+      el.textContent = val;
+      el.classList.remove('tick');
+      void el.offsetWidth; // 重启动画
+      el.classList.add('tick');
+    }
+  }
+
+  function tick() {
+    const diff = target - Date.now();
+    if (diff <= 0) {
+      clearInterval(timer);
+      grid.hidden = true;
+      done.hidden = false;
+      return;
+    }
+    const sec = Math.floor(diff / 1000);
+    setVal(els.d, String(Math.floor(sec / 86400)));
+    setVal(els.h, String(Math.floor(sec / 3600) % 24).padStart(2, '0'));
+    setVal(els.m, String(Math.floor(sec / 60) % 60).padStart(2, '0'));
+    setVal(els.s, String(sec % 60).padStart(2, '0'));
+  }
+
+  tick();
+  timer = setInterval(tick, 1000);
+  return {};
+})();
+
+/* =========================================================
+ * 滚动淡入（IntersectionObserver，只触发一次）
+ * =======================================================*/
+(() => {
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(en => {
+      if (en.isIntersecting) {
+        en.target.classList.add('in');
+        io.unobserve(en.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+})();
+
+/* =========================================================
+ * 祝福语：分类词库 + 随机切换 + 复制
+ * =======================================================*/
+const Wishes = (() => {
+  const LISTS = {
+    all: [
+      '岁岁常欢愉，年年皆胜意。',
+      '所求皆如愿，所行化坦途。',
+      '新春新景新气象，多喜多乐多平安。',
+      '烟火向星辰，所愿皆成真。',
+      '愿新的一年，日子如熹光，温柔又闪光。',
+      '爆竹声中一岁除，愿你烦恼全消、笑意常留。',
+      '山水万程，皆要好运；三餐四季，皆是温暖。',
+      '一元复始，万象更新；四时有序，百福骈臻。'
+    ],
+    family: [
+      '愿爸妈：身体安康，笑口常开，福寿绵长。',
+      '一家团圆人长久，灯火可亲岁月柔。祝长辈新春康泰。',
+      '祝您新春吉祥：胃口好、睡眠好、心情更好，儿女常伴、烦恼不扰。',
+      '愿新年里，家里灯火长明，饭菜永远温热，您永远舒心。',
+      '敬祝双亲：岁岁月月长安泰，朝朝暮暮有欢声。',
+      '一桌年夜饭，两鬓虽添霜，满堂儿孙笑——愿这份团圆年年都有。'
+    ],
+    friend: [
+      '兄弟/姐妹，新年整起来：脱贫、脱单、脱发都要慢一点。',
+      '祝你新年：卡里有钱，杯里有酒，身边有懂你的人。',
+      '新的一年，愿你的快乐比红包还多，烦恼比红包皮还薄。',
+      '前程似锦不太俗，祝你「钱」程似锦更实在——新年暴富！',
+      '愿新年胜旧年：熬夜有人劝，干饭有人陪，摸鱼没人抓。',
+      '祝你今年：所愿皆成，所遇皆善，牌局常赢，体重常轻。'
+    ],
+    love: [
+      '新的一年，也想继续和你吃很多很多顿饭。',
+      '愿你眉眼初展，山河共看；新年伊始，有你相伴。',
+      '今年也想和你一起贴春联——你贴横批，我扶梯子。',
+      '愿岁并谢，与友长兮；愿新年，胜旧年；愿年年，皆是你。',
+      '红包给你抢，福气给你留，往后的每一年都给你过。',
+      '与你共度岁时，是人间最好的年景。新年快乐，我的年。'
+    ]
+  };
+  const textEl = $('#wishText');
+  let cat = 'all';
+  let last = 0;
+
+  function pick() {
+    const list = LISTS[cat];
+    let idx;
+    do { idx = randInt(0, list.length - 1); } while (idx === last && list.length > 1);
+    last = idx;
+    textEl.classList.add('swap');
+    setTimeout(() => {
+      textEl.textContent = list[idx];
+      textEl.classList.remove('swap');
+    }, 280);
+  }
+
+  $('#wishNext').addEventListener('click', pick);
+
+  document.querySelectorAll('.wish-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.wish-tab').forEach(t => {
+        t.classList.toggle('active', t === tab);
+        t.setAttribute('aria-selected', String(t === tab));
+      });
+      cat = tab.dataset.cat;
+      last = 0;
+      pick();
+    });
+  });
+
+  $('#wishCopy').addEventListener('click', async () => {
+    const txt = textEl.textContent;
+    try {
+      if (navigator.clipboard && window.isSecureContext !== false) {
+        await navigator.clipboard.writeText(txt);
+      } else {
+        // 降级：file:// 或非安全上下文
+        const ta = document.createElement('textarea');
+        ta.value = txt;
+        ta.style.cssText = 'position:fixed;opacity:0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        ta.remove();
+      }
+      toast('祝福语已复制，快去送给 TA 🧧');
+    } catch (err) {
+      toast('复制失败，请手动长按选择文字');
+    }
+  });
+})();
+
+/* =========================================================
+ * 红包雨
+ * =======================================================*/
+const Rain = (() => {
+  const area = $('#rainArea');
+  const idle = $('#rainIdle');
+  const result = $('#rainResult');
+  const scoreEl = $('#rainScore');
+  const timerEl = $('#rainTimer');
+  const DURATION = 30; // 秒
+  let score = 0;
+  let timeLeft = DURATION;
+  let playing = false;
+  let paused = false;
+  let spawnTimer = null;
+  let clockTimer = null;
+  let pausedAt = 0;
+
+  // 随机金额：多数小额，少数大额
+  function randomAmount() {
+    const r = Math.random();
+    if (r < 0.55) return rand(0.88, 8.88);
+    if (r < 0.85) return rand(8.88, 38.88);
+    if (r < 0.97) return rand(38.88, 88.88);
+    return rand(88.88, 288.88);
+  }
+
+  function spawn() {
+    if (!playing || paused) return;
+    const env = document.createElement('div');
+    env.className = 'envelope';
+    env.setAttribute('role', 'button');
+    env.setAttribute('aria-label', '红包，点击领取');
+    env.tabIndex = 0;
+    env.style.left = rand(2, 88) + '%';
+    const dur = rand(3.2, 5.5);
+    env.style.animationDuration = dur + 's';
+    env.innerHTML = '<span class="fu">福</span>';
+    const amount = randomAmount();
+
+    const catchIt = () => {
+      score += amount;
+      scoreEl.textContent = score.toFixed(2);
+      env.classList.add('caught');
+      setTimeout(() => env.remove(), 320);
+    };
+    env.addEventListener('click', catchIt);
+    env.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); catchIt(); }
+    });
+    env.addEventListener('animationend', () => env.remove());
+    area.appendChild(env);
+  }
+
+  function renderTimer() {
+    timerEl.textContent = '剩余 ' + Math.max(timeLeft, 0) + ' 秒';
+  }
+
+  function finish() {
+    playing = false;
+    clearInterval(spawnTimer);
+    clearInterval(clockTimer);
+    area.querySelectorAll('.envelope').forEach(e => e.remove());
+    $('#rainResultNum').textContent = score.toFixed(2) + ' 元';
+    const msg =
+      score >= 300 ? '手气天花板！红包之神附体 🎉' :
+      score >= 150 ? '手气红润，福气满满！' :
+      score >= 50  ? '小赚一笔，来年更旺！' :
+                     '重在参与，福气已到账 ❤';
+    $('#rainResultMsg').textContent = msg;
+    result.classList.add('show');
+  }
+
+  function start() {
+    result.classList.remove('show');
+    idle.style.display = 'none';
+    score = 0; timeLeft = DURATION; paused = false;
+    scoreEl.textContent = '0.00';
+    renderTimer();
+    playing = true;
+    spawnTimer = setInterval(spawn, 380);
+    spawn(); spawn();
+    clockTimer = setInterval(() => {
+      if (paused) return;
+      timeLeft--;
+      renderTimer();
+      if (timeLeft <= 0) finish();
+    }, 1000);
+  }
+
+  function pause() {
+    if (!playing || paused) return;
+    paused = true;
+    pausedAt = Date.now();
+    area.querySelectorAll('.envelope').forEach(e => e.style.animationPlayState = 'paused');
+  }
+
+  function resume() {
+    if (!playing || !paused) return;
+    const elapsed = Math.floor((Date.now() - pausedAt) / 1000);
+    timeLeft = Math.min(timeLeft + elapsed, DURATION);
+    renderTimer();
+    paused = false;
+    area.querySelectorAll('.envelope').forEach(e => e.style.animationPlayState = 'running');
+  }
+
+  $('#rainStart').addEventListener('click', start);
+  $('#rainAgain').addEventListener('click', start);
+
+  return { start, pause, resume };
+})();
+
+/* =========================================================
+ * 背景音乐：内置合成小调 + 本地剪辑曲目（bgm/ 目录）
+ * =======================================================*/
+const Music = (() => {
+  const btn = $('#musicBtn');
+  const label = $('#musicLabel');
+  const menuBtn = $('#musicMenuBtn');
+  const menu = $('#musicMenu');
+
+  // 曲目目录：src 相对 index.html，指向 bgm/ 剪辑片段；改这里即可换曲
+  const TRACKS = {
+    synth: { name: '合成小调' },
+    '01': { name: '鞭炮齐鸣',   src: 'bgm/01-鞭炮齐鸣.mp3' },
+    '02': { name: '锣鼓迎宾',   src: 'bgm/02-锣鼓迎宾·喜庆.mp3' },
+    '03': { name: '锣鼓欢腾',   src: 'bgm/03-锣鼓欢腾.mp3' },
+    '04': { name: '龙腾狮舞',   src: 'bgm/04-龙腾狮舞.mp3' },
+    '05': { name: '金毛狮',     src: 'bgm/05-金毛狮·俏皮.mp3' },
+    '06': { name: '社庆笙鼓',   src: 'bgm/06-社庆·笙鼓.mp3' },
+    '07': { name: '火炮喧天',   src: 'bgm/07-火炮喧天·高潮.mp3' },
+    '08': { name: '锣鼓收尾',   src: 'bgm/08-锣鼓收尾.mp3' },
+    '09': { name: '祝福你',     src: 'bgm/09-祝福你.mp3' }
+  };
+
+  // 区块 → 曲目：滚动经过时自动切换（仅播放中且处于自动模式时生效）
+  const SECTION_TRACKS = [
+    ['hero', '01'],        // 新年快乐首屏：鞭炮齐鸣
+    ['countdown', '05'],   // 春节倒计时：金毛狮
+    ['timeline', '06'],    // 年俗时间轴：社庆笙鼓
+    ['wishes', '09'],      // 新春祝福语：祝福你
+    ['rain', '03'],        // 红包雨：锣鼓欢腾
+    ['couplets', '02']     // 春联福字：锣鼓迎宾
+  ];
+
+  let currentKey = '01';  // 当前实际播放的曲目
+  let mode = 'auto';      // 'auto' = 随滚动切换；曲目键 = 手动锁定
+  let audio = null;      // <audio> 实例（真实曲目）
+  let audioCtx = null;   // WebAudio（合成小调）
+  let synthTimer = null;
+  let step = 0;
+  let playing = false;
+  let failedTracks = new Set(); // 加载失败的曲目（优雅降级）
+
+  /* ---- 合成小调（宫调五声音阶） ---- */
+  const SCALE = [523.25, 587.33, 659.25, 783.99, 880.0, 1046.5];
+  const MELODY = [0, 2, 4, 2, 5, null, 4, 2, 0, 2, 4, null, 2, 0, 1, null,
+                  3, 4, 5, 4, 2, null, 1, 2, 0, null, 2, 4, 2, 0, null, null];
+
+  function pluck(freq, when, gain) {
+    const osc = audioCtx.createOscillator();
+    const g = audioCtx.createGain();
+    osc.type = 'triangle';
+    osc.frequency.value = freq;
+    g.gain.setValueAtTime(0.0001, when);
+    g.gain.exponentialRampToValueAtTime(gain, when + 0.02);
+    g.gain.exponentialRampToValueAtTime(0.0001, when + 0.55);
+    osc.connect(g).connect(audioCtx.destination);
+    osc.start(when);
+    osc.stop(when + 0.6);
+  }
+
+  function scheduleSynth() {
+    const now = audioCtx.currentTime;
+    for (let i = 0; i < 4; i++) {
+      const note = MELODY[(step + i) % MELODY.length];
+      if (note != null) {
+        pluck(SCALE[note], now + i * 0.42, 0.055);
+        if (note % 2 === 0) pluck(SCALE[note] / 2, now + i * 0.42, 0.03);
+      }
+    }
+    step = (step + 4) % MELODY.length;
+  }
+
+  /* ---- 播放 / 暂停 ---- */
+  function startTrack(key) {
+    key = key || currentKey;
+    if (key === 'synth') {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      scheduleSynth();
+      synthTimer = setInterval(scheduleSynth, 4 * 420);
+    } else {
+      const t = TRACKS[key];
+      if (!t) return;
+      if (!audio) {
+        audio = document.createElement('audio');
+        audio.loop = true;
+        audio.volume = 0.85;
+        audio.addEventListener('error', () => {
+          // 加载失败：标记并从菜单剔除，回落合成小调
+          failedTracks.add(key);
+          toast('曲目加载失败，已切回合成小调');
+          currentKey = 'synth';
+          refreshMenu();
+          startTrack('synth');
+        });
+      }
+      audio.src = t.src;
+      audio.currentTime = 0;
+      audio.play().catch(() => {
+        toast('曲目播放失败，已切回合成小调');
+        currentKey = 'synth';
+        refreshMenu();
+        startTrack('synth');
+      });
+    }
+  }
+
+  function stopTrack() {
+    clearInterval(synthTimer);
+    synthTimer = null;
+    if (audio) audio.pause();
+  }
+
+  // 滚动联动：视口中心落在哪个区块，就切到哪首
+  function trackForScroll() {
+    const mid = window.innerHeight * 0.45;
+    let key = SECTION_TRACKS[0][1];
+    for (const [id, k] of SECTION_TRACKS) {
+      const el = document.getElementById(id);
+      if (el && el.getBoundingClientRect().top <= mid) key = k;
+    }
+    return key;
+  }
+
+  function applyScrollTrack() {
+    if (!playing || mode !== 'auto') return;
+    const key = trackForScroll();
+    if (key === currentKey) return;
+    stopTrack();
+    currentKey = key;
+    autoKeyShown = key;
+    refreshMenu();
+    startTrack(key);
+  }
+
+  // 节流：滚动事件频繁，用 rAF 合并
+  let scrollTick = false;
+  window.addEventListener('scroll', () => {
+    if (scrollTick) return;
+    scrollTick = true;
+    requestAnimationFrame(() => { scrollTick = false; applyScrollTrack(); });
+  }, { passive: true });
+
+  function refreshMenu() {
+    menu.querySelectorAll('button[data-track]').forEach(b => {
+      const key = b.dataset.track;
+      // auto 模式下高亮自动项，并显示当前实际曲目
+      b.classList.toggle('active', key === mode);
+      if (failedTracks.has(key)) {
+        b.disabled = true;
+        if (!b.textContent.includes('（缺文件）')) b.textContent += '（缺文件）';
+      }
+    });
+    const shown = mode === 'auto' ? autoKeyShown : currentKey;
+    menuBtn.textContent = '♪ ' + ((TRACKS[shown] || { name: '曲目' }).name);
+  }
+  let autoKeyShown = '01';
+
+  function toggle() {
+    playing = !playing;
+    btn.classList.toggle('playing', playing);
+    btn.setAttribute('aria-pressed', String(playing));
+    label.textContent = playing ? '播放中' : '音乐';
+    if (playing) {
+      if (mode === 'auto') {
+        // 自动模式：按当前区块定位首曲，但 mode 保持 auto 以便滚动联动
+        currentKey = trackForScroll();
+        autoKeyShown = currentKey;
+      }
+      startTrack(currentKey);
+    } else stopTrack();
+    refreshMenu();
+  }
+
+  btn.addEventListener('click', toggle);
+
+  /* ---- 曲目菜单 ---- */
+  menuBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const open = menu.hidden;
+    menu.hidden = !open;
+    menuBtn.setAttribute('aria-expanded', String(open));
+  });
+  document.addEventListener('click', (e) => {
+    if (!menu.hidden && !menu.contains(e.target) && e.target !== menuBtn) {
+      menu.hidden = true;
+      menuBtn.setAttribute('aria-expanded', 'false');
+    }
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !menu.hidden) {
+      menu.hidden = true;
+      menuBtn.setAttribute('aria-expanded', 'false');
+    }
+  });
+
+  menu.addEventListener('click', (e) => {
+    const b = e.target.closest('button[data-track]');
+    if (!b || b.disabled) return;
+    const key = b.dataset.track;
+    if (!playing) { mode = key; toggle(); return; }   // 选曲即播放
+    mode = key;
+    if (key === 'auto') {
+      currentKey = trackForScroll();
+      autoKeyShown = currentKey;
+    } else {
+      currentKey = key;
+    }
+    stopTrack();
+    startTrack(currentKey);
+    refreshMenu();
+    menu.hidden = true;
+    menuBtn.setAttribute('aria-expanded', 'false');
+  });
+
+  // 页面隐藏时暂停，回来若仍在播放态则续播
+  document.addEventListener('visibilitychange', () => {
+    if (!playing) return;
+    if (document.hidden) stopTrack();
+    else { startTrack(); refreshMenu(); }
+  });
+
+  refreshMenu();
+  return {};
+})();
+
+/* =========================================================
+ * 春联：三副联对切换
+ * =======================================================*/
+(() => {
+  const PAIRS = [
+    { up: '天增岁月人增寿', down: '春满乾坤福满门', heng: '福到人间' },
+    { up: '一帆风顺年年好', down: '万事如意步步高', heng: '迎春接福' },
+    { up: '和顺一门有百福', down: '平安二字值千金', heng: '家宅平安' }
+  ];
+  const stage = $('#coupletStage');
+  const upEl = $('#coupletUp');
+  const downEl = $('#coupletDown');
+  const hengEl = $('#hengpiBoard');
+  let current = 0;
+
+  document.querySelectorAll('.pair-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const idx = parseInt(btn.dataset.pair, 10);
+      if (idx === current) return;
+      current = idx;
+      document.querySelectorAll('.pair-btn').forEach(b => {
+        const active = b === btn;
+        b.classList.toggle('active', active);
+        b.setAttribute('aria-selected', String(active));
+      });
+      const p = PAIRS[idx];
+      stage.classList.add('swap');
+      setTimeout(() => {
+        upEl.textContent = p.up;
+        upEl.setAttribute('aria-label', '上联：' + p.up);
+        downEl.textContent = p.down;
+        downEl.setAttribute('aria-label', '下联：' + p.down);
+        hengEl.textContent = p.heng;
+        stage.classList.remove('swap');
+      }, 300);
+    });
+  });
+})();
+
+/* =========================================================
+ * 回到顶部
+ * =======================================================*/
+(() => {
+  const btn = $('#backTop');
+  window.addEventListener('scroll', () => {
+    btn.classList.toggle('show', window.scrollY > 500);
+  }, { passive: true });
+  btn.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: REDUCED ? 'auto' : 'smooth' });
+  });
+})();
+</script>
+</body>
+</html>
